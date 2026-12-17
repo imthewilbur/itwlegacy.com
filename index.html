@@ -389,6 +389,19 @@
     .masthead-logo::after{animation:none; opacity:0;}
   }
 </style>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TTNM5B9JJ0"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-TTNM5B9JJ0');
+  // Count phone and email taps as visitor actions (the number or address itself is not sent)
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+    if (a) gtag('event', a.getAttribute('href').indexOf('tel:') === 0 ? 'phone_click' : 'email_click');
+  });
+</script>
 </head>
 <body>
 
@@ -609,6 +622,7 @@
   <div class="wrap">
     <div class="footer-credit">Web design and management is handled by ITW Web Co.</div>
   </div>
+<p style="margin:10px 0 0;text-align:center;font-size:12px;opacity:.75"><a href="/privacy.html" style="color:inherit">Privacy</a></p>
 </footer>
 
 <!-- Evaluation pop-out lives outside <main> so nothing can layer over it -->
